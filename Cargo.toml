@@ -3,7 +3,6 @@ name = "xenon"
 authors = ["mohammadaboalnadar"]
 description = "Full-place Git source control, live sync, and Open Cloud CD for Roblox"
 repository = "https://github.com/mohammadaboalnadar/xenon"
-homepage = "https://github.com/mohammadaboalnadar/xenon"
 license = "Apache-2.0"
 version = "0.1.0"
 edition = "2021"

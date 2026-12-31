@@ -13,6 +13,8 @@ use xenon::{
 fn temp_dir(prefix: &str) -> PathBuf {
 	let dir = std::env::temp_dir().join(format!("xenon_test_{prefix}_{}", Uuid::new_v4()));
 	fs::create_dir_all(&dir).unwrap();
+	#[cfg(unix)]
+	let dir = fs::canonicalize(&dir).unwrap_or(dir);
 	dir
 }
 

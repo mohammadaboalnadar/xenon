@@ -174,6 +174,12 @@ pub struct Project {
 
 impl Project {
 	pub fn load(project_path: &Path) -> Result<Self> {
+		#[cfg(unix)]
+		let project_path_buf = fs::canonicalize(project_path).unwrap_or_else(|_| project_path.to_path_buf());
+		#[cfg(not(unix))]
+		let project_path_buf = project_path.to_path_buf();
+		let project_path = project_path_buf.as_path();
+
 		let project = fs::read_to_string(project_path)?;
 		let mut project: Project = serde_json::from_str(&project).with_desc(|| {
 			format!(

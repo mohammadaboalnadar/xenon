@@ -161,12 +161,8 @@ fn debounce(event: &DebouncedEvent) -> Option<VfsEvent> {
 					Some(VfsEvent::Delete(path))
 				}
 			}
-			ModifyKind::Data(kind) => {
-				if kind == DataChange::Content {
-					Some(VfsEvent::Write(event_path!(event)))
-				} else {
-					None
-				}
+			ModifyKind::Data(DataChange::Content | DataChange::Any) | ModifyKind::Any => {
+				Some(VfsEvent::Write(event_path!(event)))
 			}
 			_ => None,
 		},
