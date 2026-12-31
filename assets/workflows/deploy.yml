@@ -1,0 +1,38 @@
+name: Save Place to Roblox
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      version_type:
+        description: "Roblox upload mode"
+        required: true
+        default: "saved"
+        type: choice
+        options:
+          - saved
+          - published
+
+jobs:
+  deploy:
+    name: Build and Save Place
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Xenon CLI
+        shell: bash
+        run: |
+          curl -fsSL https://github.com/mohammadaboalnadar/xenon/releases/latest/download/xenon-linux-x86_64.zip -o xenon.zip
+          unzip -o xenon.zip -d /usr/local/bin
+          chmod +x /usr/local/bin/xenon
+          rm xenon.zip
+
+      - name: Build and Save Place via Open Cloud
+        env:
+          ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
+        run: |
+          VERSION_TYPE="${{ github.event.inputs.version_type || 'saved' }}"
+          xenon publish --version-type "$VERSION_TYPE" --strict
